@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Match Tracker | Negasi Aregawi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background:#F6F7F2; color:#17211C; font-family: system-ui, sans-serif; }
+    .bar { background:#0F3D2E; } .bar a { color:#FCDD09; text-decoration:none; font-weight:600; }
+    .btn-pitch { background:#0F3D2E; color:#fff; } .btn-pitch:hover { background:#1B5E46; color:#fff; }
+    .stat { background:#fff; border:1px solid #ccd3c8; border-top:4px solid #FCDD09; border-radius:6px; padding:.75rem; text-align:center; }
+    .stat strong { display:block; font-size:1.6rem; color:#0F3D2E; }
+  </style>
+</head>
+<body>
+  <div class="bar py-3"><div class="container"><a href="../index.html#projects">Back to portfolio</a></div></div>
+  <main class="container py-5" style="max-width:760px">
+    <h1 class="h3">Match Tracker</h1>
+    <p>Record your team's results. Points are 3 for a win, 1 for a draw and 0 for a loss. Results are saved in this browser.</p>
+
+    <form id="matchForm" class="row g-2 mb-2" novalidate>
+      <div class="col-12 col-md-4"><input id="opponent" class="form-control" placeholder="Opponent" aria-label="Opponent"></div>
+      <div class="col-5 col-md-2"><input id="scored" class="form-control" type="number" min="0" placeholder="Scored" aria-label="Goals scored"></div>
+      <div class="col-5 col-md-2"><input id="conceded" class="form-control" type="number" min="0" placeholder="Conceded" aria-label="Goals conceded"></div>
+      <div class="col-2 col-md-4 d-flex gap-2">
+        <button class="btn btn-pitch flex-grow-1" type="submit">Add match</button>
+        <button id="clear" class="btn btn-outline-danger" type="button">Clear</button>
+      </div>
+    </form>
+    <p id="msg" class="text-danger fw-semibold" role="alert"></p>
+
+    <div class="row g-2 mb-4" id="stats"></div>
+    <ul id="list" class="list-group"></ul>
+  </main>
+
+  <script>
+    const KEY = "matches";
+    let matches = [];
+    try { matches = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { matches = []; }
+
+    const form = document.getElementById("matchForm");
+    const msg = document.getElementById("msg");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const opponent = document.getElementById("opponent").value.trim();
+      const scored = parseInt(document.getElementById("scored").value, 10);
+      const conceded = parseInt(document.getElementById("conceded").value, 10);
+
+      // Validation: opponent name and two non-negative scores
+      if (opponent === "" || isNaN(scored) || isNaN(conceded) || scored < 0 || conceded < 0) {
+        msg.textContent = "Enter the opponent and both scores (0 or more).";
+        return;
+      }
+      msg.textContent = "";
+      matches.push({ opponent: opponent, scored: scored, conceded: conceded });
+      save(); form.reset(); render();
+    });
+
+    document.getElementById("clear").addEventListener("click", function () {
+      matches = []; save(); render();
+    });
+
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(matches)); } catch (e) {} }
+
+    function render() {
+      let w = 0, d = 0, l = 0, gf = 0, ga = 0;
+      matches.forEach(function (m) {
+        gf += m.scored; ga += m.conceded;
+        if (m.scored > m.conceded) w++; else if (m.scored === m.conceded) d++; else l++;
+      });
+      const played = matches.length;
+      const items = [
+        ["Played", played], ["Won", w], ["Drawn", d], ["Lost", l],
+        ["Points", w * 3 + d], ["Goal difference", gf - ga],
+        ["Win rate", played ? Math.round(w / played * 100) + "%" : "0%"]
+      ];
+      document.getElementById("stats").innerHTML = items.map(function (i) {
+        return '<div class="col-6 col-md-3"><div class="stat"><strong>' + i[1] + '</strong>' + i[0] + '</div></div>';
+      }).join("");
+
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+      matches.slice().reverse().forEach(function (m) {
+        const li = document.createElement("li");
+        li.className = "list-group-item d-flex justify-content-between";
+        const result = m.scored > m.conceded ? "Win" : m.scored === m.conceded ? "Draw" : "Loss";
+        // textContent keeps typed opponent names safe from HTML injection
+        const a = document.createElement("span"); a.textContent = "vs " + m.opponent;
+        const b = document.createElement("strong"); b.textContent = m.scored + " - " + m.conceded + " (" + result + ")";
+        li.append(a, b); list.appendChild(li);
+      });
+      if (played === 0) list.innerHTML = '<li class="list-group-item text-muted">No matches yet. Add your first result above.</li>';
+    }
+    render();
+  </script>
+</body>
+</html>

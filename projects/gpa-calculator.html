@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPA Calculator | Negasi Aregawi</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background:#F6F7F2; color:#17211C; font-family: system-ui, sans-serif; }
+    .bar { background:#0F3D2E; } .bar a { color:#FCDD09; text-decoration:none; font-weight:600; }
+    .btn-pitch { background:#0F3D2E; color:#fff; } .btn-pitch:hover { background:#1B5E46; color:#fff; }
+    #result { font-size:2rem; font-weight:800; color:#0F3D2E; }
+  </style>
+</head>
+<body>
+  <div class="bar py-3"><div class="container"><a href="../index.html#projects">Back to portfolio</a></div></div>
+  <main class="container py-5" style="max-width:720px">
+    <h1 class="h3">GPA Calculator</h1>
+    <p>Add each course with its credit hours and grade. The GPA uses a 4.0 scale: A = 4, B = 3, C = 2, D = 1, F = 0.</p>
+    <div id="rows"></div>
+    <div class="d-flex flex-wrap gap-2 my-3">
+      <button id="addRow" class="btn btn-outline-secondary" type="button">Add course</button>
+      <button id="calc" class="btn btn-pitch" type="button">Calculate GPA</button>
+    </div>
+    <p>Your GPA: <span id="result">0.00</span></p>
+    <p id="msg" class="text-danger fw-semibold" role="alert"></p>
+  </main>
+  <script>
+    // Grade points on a 4.0 scale
+    const points = { A: 4, B: 3, C: 2, D: 1, F: 0 };
+    const rows = document.getElementById("rows");
+
+    // Create one course row (course name, credit hours, grade, remove button)
+    function addRow() {
+      const div = document.createElement("div");
+      div.className = "row g-2 mb-2 course";
+      div.innerHTML =
+        '<div class="col-5"><input class="form-control name" placeholder="Course name" aria-label="Course name"></div>' +
+        '<div class="col-3"><input class="form-control credits" type="number" min="1" max="10" placeholder="Credits" aria-label="Credit hours"></div>' +
+        '<div class="col-3"><select class="form-select grade" aria-label="Grade"><option>A</option><option>B</option><option>C</option><option>D</option><option>F</option></select></div>' +
+        '<div class="col-1"><button type="button" class="btn btn-outline-danger w-100 remove" aria-label="Remove course">x</button></div>';
+      div.querySelector(".remove").addEventListener("click", function () { div.remove(); });
+      rows.appendChild(div);
+    }
+
+    // Weighted average: sum(points x credits) / sum(credits)
+    function calculate() {
+      let total = 0, credits = 0;
+      const msg = document.getElementById("msg");
+      msg.textContent = "";
+      document.querySelectorAll(".course").forEach(function (row) {
+        const c = parseFloat(row.querySelector(".credits").value);
+        if (!isNaN(c) && c > 0) {
+          total += points[row.querySelector(".grade").value] * c;
+          credits += c;
+        }
+      });
+      if (credits === 0) {
+        msg.textContent = "Enter the credit hours for at least one course.";
+        document.getElementById("result").textContent = "0.00";
+        return;
+      }
+      document.getElementById("result").textContent = (total / credits).toFixed(2);
+    }
+
+    document.getElementById("addRow").addEventListener("click", addRow);
+    document.getElementById("calc").addEventListener("click", calculate);
+    addRow(); addRow(); addRow();
+  </script>
+</body>
+</html>

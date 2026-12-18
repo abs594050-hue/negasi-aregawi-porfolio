@@ -1,0 +1,117 @@
+/* Negasi Aregawi portfolio: custom styles on top of Bootstrap 5 */
+:root {
+  --pitch: #0F3D2E;
+  --pitch-light: #1B5E46;
+  --chalk: #F6F7F2;
+  --chalk-alt: #E9ECE2;
+  --gold: #FCDD09;
+  --ink: #17211C;
+  --card-bg: #FFFFFF;
+  --error: #C4161C;
+  --success: #0B7A3B;
+}
+
+body.dark-mode {
+  --chalk: #0C1512;
+  --chalk-alt: #111D18;
+  --ink: #E8EDE6;
+  --card-bg: #162620;
+  --error: #FF6B6B;
+  --success: #4ADE80;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  font-family: "Figtree", system-ui, sans-serif;
+  background: var(--chalk);
+  color: var(--ink);
+  line-height: 1.65;
+  transition: background .25s, color .25s;
+}
+
+h1, h2, h3, h4, .navbar-brand { font-family: "Bricolage Grotesque", "Segoe UI", sans-serif; }
+
+a { color: var(--pitch-light); }
+body.dark-mode a { color: var(--gold); }
+
+/* Navbar */
+.site-nav { background: var(--pitch); }
+.site-nav .navbar-brand { color: var(--gold); font-weight: 800; letter-spacing: .01em; }
+.site-nav .nav-link { color: var(--chalk-alt); font-weight: 500; }
+.site-nav .nav-link:hover, .site-nav .nav-link:focus { color: var(--gold); }
+.site-nav .navbar-toggler { border-color: rgba(255,255,255,.5); }
+.site-nav .navbar-toggler-icon { filter: invert(1); }
+.btn-theme { background: transparent; color: var(--chalk); border: 1px solid var(--gold); }
+.btn-theme:hover { background: var(--gold); color: var(--pitch); }
+
+/* Hero: pitch markings in the background */
+.hero {
+  min-height: 100vh;
+  padding: 120px 0 70px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 85% 50%, transparent 0 90px, rgba(255,255,255,.12) 91px 94px, transparent 95px),
+    linear-gradient(90deg, transparent calc(85% - 1.5px), rgba(255,255,255,.12) calc(85% - 1.5px) calc(85% + 1.5px), transparent calc(85% + 1.5px)),
+    var(--pitch);
+  color: var(--chalk);
+}
+.hero-greeting { color: var(--gold); font-weight: 600; font-size: 1.15rem; margin-bottom: .25rem; }
+.hero-name { font-weight: 800; font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.02; margin-bottom: .5rem; }
+.hero-role { font-size: 1.35rem; font-weight: 500; margin-bottom: 1rem; }
+.hero-text { max-width: 36rem; color: #D5DDD3; margin-bottom: 1.75rem; }
+.profile-photo {
+  width: min(320px, 75%);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid var(--gold);
+}
+
+.btn-pitch { background: var(--gold); color: var(--pitch); border: 2px solid var(--gold); font-weight: 600; }
+.btn-pitch:hover, .btn-pitch:focus { background: #FFE94D; color: var(--pitch); border-color: #FFE94D; }
+.btn-outline-pitch { color: var(--chalk); border: 2px solid var(--chalk); font-weight: 600; }
+.btn-outline-pitch:hover { background: var(--chalk); color: var(--pitch); }
+
+/* Sections */
+.section { padding: 80px 0; }
+.section-alt { background: var(--chalk-alt); }
+.section-title { font-weight: 800; font-size: 2rem; margin-bottom: 1.75rem; padding-left: .8rem; border-left: 6px solid var(--gold); }
+#about p { max-width: 38rem; }
+
+.facts .list-group-item { background: var(--card-bg); color: var(--ink); display: flex; justify-content: space-between; gap: 1rem; border-color: rgba(128,128,128,.25); }
+.facts span { opacity: .7; }
+
+/* Skills */
+.skill { margin-bottom: 1rem; }
+.progress { height: .7rem; background: rgba(128,128,128,.25); }
+.progress-bar { background: var(--pitch-light); }
+body.dark-mode .progress-bar { background: var(--gold); }
+.badge-skill { background: var(--pitch); color: var(--gold); font-weight: 500; font-size: .95rem; padding: .55rem .9rem; }
+
+/* Projects */
+.card { background: var(--card-bg); color: var(--ink); border: 1px solid rgba(128,128,128,.25); border-top: 4px solid var(--pitch-light); border-radius: 6px; }
+.card .btn-pitch { background: var(--pitch); border-color: var(--pitch); color: var(--chalk); }
+.card .btn-pitch:hover { background: var(--pitch-light); border-color: var(--pitch-light); }
+body.dark-mode .card .btn-pitch { background: var(--gold); border-color: var(--gold); color: var(--pitch); }
+.tech { font-size: .9rem; font-weight: 600; color: var(--pitch-light); }
+body.dark-mode .tech { color: var(--gold); }
+.btn-filter { border: 1px solid var(--pitch-light); color: var(--ink); background: transparent; }
+.btn-filter.active, .btn-filter:hover { background: var(--pitch); color: var(--gold); border-color: var(--pitch); }
+
+/* Contact form */
+.form-control { background: var(--card-bg); color: var(--ink); border-color: rgba(128,128,128,.5); }
+.form-control:focus { background: var(--card-bg); color: var(--ink); border-color: var(--pitch-light); box-shadow: 0 0 0 .2rem rgba(252,221,9,.45); }
+#formFeedback { font-weight: 600; }
+#formFeedback.error { color: var(--error); }
+#formFeedback.success { color: var(--success); }
+
+/* Footer */
+.site-footer { background: var(--pitch); color: var(--chalk-alt); padding: 36px 0; }
+.site-footer a { color: var(--gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { transition: none; }
+}
